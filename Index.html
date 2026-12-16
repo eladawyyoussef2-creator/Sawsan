@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لـ ساسو ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff6f8;
+      --bg-2: #ffe8ee;
+      --card: rgba(255, 255, 255, 0.88);
+      --text: #3b1d28;
+      --muted: #7a495a;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e9;
+      --border: rgba(225, 29, 72, 0.14);
+      --shadow: 0 18px 45px rgba(190, 24, 93, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-2), var(--bg-1) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.9;
+      padding: 28px 16px 64px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #9f1239;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.35);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.45rem;
+      color: #9f1239;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .letter p {
+      font-size: 1.08rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .treats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .treat-card {
+      background: #fff;
+      border: 1px dashed rgba(225, 29, 72, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .treat-card:hover {
+      background: #fff5f7;
+      transform: translateY(-2px);
+    }
+
+    .treat-title {
+      font-weight: 700;
+      color: #be123c;
+      font-size: 1rem;
+    }
+
+    .treat-secret {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .treat-card.open .treat-secret {
+      display: block;
+    }
+
+    .surprise-box {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe4e9, #fff0f3);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      color: #881337;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .surprise-box.show {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .hero, .card {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الواجهة الترحيبية -->
+    <section class="hero">
+      <div class="badge">23 / 12 / 2009 • يوم اتولدت فيه أجمل دلوعة</div>
+      <h1>يا ساسو يا روح قلبي ❤️</h1>
+      <p class="subtitle">
+        الصفحة دي معمولة مخصوص ليكي عشان تعرفي إنك مش مجرد يوم أو موقف عابر.. إنتي حكايتي الحلوة اللي بحبها طول الوقت.
+      </p>
+      <button class="btn" onclick="document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' })">
+        اقرأي رسالتي ليكي 💌
+      </button>
+    </section>
+
+    <!-- العدادات المرتبطة بتاريخ الميلاد -->
+    <section class="stats">
+      <div class="stat-box">
+        <span class="stat-num" id="age-years">--</span>
+        <span class="stat-label">سنة من نورك</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="days-left">--</span>
+        <span class="stat-label">يوم على 23 ديسمبر</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">الدلوعة بتاعتي دايمًا</span>
+      </div>
+    </section>
+
+    <!-- الرسالة الطويلة -->
+    <section class="card letter" id="letter-section">
+      <h2>رسالة طويلة من القلب لـ «ساسو» 🌷</h2>
+      <p>
+        يا ساسو، أول ما بكتب اسمك بحس إن الكلام بيهدى وياخد شكل أرق وأجمل. أنا بحبك مش عشان لحظة حلوة عدت أو موقف معين حصل، أنا بحبك طول الوقت.. في زحمة اليوم، وفي هدوء الليل، وفي أي تفصيلة بتفكرني بيكي من غير حتى ما أكون قاصد.
+      </p>
+      <p>
+        أكتر حاجة بتخلي قلبي يميل ليكي أكتر وأكتر إنك «الدلوعة» بتاعتي؛ دلعك، وزعلك البسيط، وضحكتك اللي بتغير مودي في ثانية، وطريقتك اللي بتخليني عايز أسمعك وأطمن عليكي طول الوقت. وجودك في حياتي بيخلي الحاجات العادية ليها طعم تاني أهدى وأحن.
+      </p>
+      <p>
+        كل ما بيقرب يوم 23 ديسمبر بفتكر إن في اليوم ده الدنيا كسبت وجودك، وبحس إن أحلى هدية في حياتي هي إنك موجودة وقريبة من قلبي. نفسي دايمًا أشوفك مبسوطة، وراضية، وضحكتك منورة وشك من غير أي هم أو تعب.
+      </p>
+      <p>
+        مهما كبرت الأيام ومهما اتغيرت التفاصيل حوالينا، هتفضلي دايمًا «ساسو» اللي بتفرق معايا من أول كلمة لآخر نفس، واللي مكانها في قلبي ثابت ومش بيتبدل أبدًا.
+      </p>
+    </section>
+
+    <!-- كروت دلع وكلام خفيف -->
+    <section class="card">
+      <h2>كروت صغيرة للدلع ✨</h2>
+      <div class="treats-grid">
+        <div class="treat-card" onclick="this.classList.toggle('open')">
+          <div class="treat-title">اضغطي هنا يا ساسو</div>
+          <div class="treat-secret">إنتي أحلى دلوعة في الدنيا كلها، ومفيش زعل يليق بيكي أبدًا 🌸</div>
+        </div>
+        <div class="treat-card" onclick="this.classList.toggle('open')">
+          <div class="treat-title">رسالة على السريع</div>
+          <div class="treat-secret">بحبك طول الوقت، مش بس لما الدنيا تبقى رايقة، بحبك في كل حالك ❤️</div>
+        </div>
+        <div class="treat-card" onclick="this.classList.toggle('open')">
+          <div class="treat-title">سر صغير</div>
+          <div class="treat-secret">ضحكتك لوحدها قادرة تصلح يوم كامل وتخليه أخف وأجمل 😊</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مفاجأة ختامية -->
+    <section class="card" style="text-align: center;">
+      <h2>كلمة أخيرة ليكي 🎁</h2>
+      <p style="color: var(--muted); margin-bottom: 14px;">
+        دوسي على الزر ده لما تخلصي قراءة الصفحة..
+      </p>
+      <button class="btn" onclick="document.getElementById('surprise').classList.toggle('show')">
+        افتحي المفاجأة يا ساسو 💖
+      </button>
+      <div class="surprise-box" id="surprise">
+        كل سنة وإنتي طيبة يا ساسو، ويا رب كل أيامك الجاية تكون مليانة فرح وحب وراحة بال، وتفضلي دايمًا الدلوعة الحلوة بتاعتي 🎂🌹
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // تاريخ ميلاد ساسو: 23 ديسمبر 2009
+    const birthDate = new Date(2009, 11, 23); // الشهر 11 يمثل ديسمبر في JavaScript
+
+    function updateBirthdayCounters() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      // حساب العمر بالسنوات
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const thisYearBirthday = new Date(today.getFullYear(), 11, 23);
+      if (today < thisYearBirthday) {
+        age--;
+      }
+
+      // حساب الأيام المتبقية على عيد الميلاد القادم (23 ديسمبر)
+      let nextBirthday = new Date(today.getFullYear(), 11, 23);
+      if (today > nextBirthday) {
+        nextBirthday = new Date(today.getFullYear() + 1, 11, 23);
+      }
+
+      const diffMs = nextBirthday - today;
+      const daysLeft = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      document.getElementById('age-years').textContent = age;
+      document.getElementById('days-left').textContent = daysLeft === 0 ? 'النهاردة! 🎉' : daysLeft;
+    }
+
+    updateBirthdayCounters();
+  </script>
+</body>
+</html>
