@@ -34,11 +34,59 @@
       line-height: 1.9;
       padding: 28px 16px 64px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* طبقة القلوب المتحركة في الخلفية */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(18px) rotate(12deg) scale(1);
+        opacity: 0.35;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-16px) rotate(-14deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hearts-bg {
+        display: none;
+      }
     }
 
     .container {
       max-width: 780px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .hero {
@@ -108,6 +156,7 @@
 
     .stat-box {
       background: var(--card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px 14px;
@@ -178,9 +227,16 @@
       align-items: center;
     }
 
-    .treat-card:hover {
+    .treat-card:hover,
+    .treat-card:focus-visible {
       background: #fff5f7;
       transform: translateY(-2px);
+      outline: 2px solid rgba(225, 29, 72, 0.35);
+    }
+
+    .treat-card.open {
+      background: #fff5f7;
+      border-style: solid;
     }
 
     .treat-title {
@@ -233,6 +289,9 @@
   </style>
 </head>
 <body>
+  <!-- القلوب المتحركة في الخلفية -->
+  <div class="hearts-bg" id="hearts-bg" aria-hidden="true"></div>
+
   <div class="container">
     <!-- الواجهة الترحيبية -->
     <section class="hero">
@@ -283,15 +342,15 @@
     <section class="card">
       <h2>كروت صغيرة للدلع ✨</h2>
       <div class="treats-grid">
-        <div class="treat-card" onclick="this.classList.toggle('open')">
+        <div class="treat-card" role="button" tabindex="0">
           <div class="treat-title">اضغطي هنا يا ساسو</div>
           <div class="treat-secret">إنتي أحلى دلوعة في الدنيا كلها، ومفيش زعل يليق بيكي أبدًا 🌸</div>
         </div>
-        <div class="treat-card" onclick="this.classList.toggle('open')">
+        <div class="treat-card" role="button" tabindex="0">
           <div class="treat-title">رسالة على السريع</div>
           <div class="treat-secret">بحبك طول الوقت، مش بس لما الدنيا تبقى رايقة، بحبك في كل حالك ❤️</div>
         </div>
-        <div class="treat-card" onclick="this.classList.toggle('open')">
+        <div class="treat-card" role="button" tabindex="0">
           <div class="treat-title">سر صغير</div>
           <div class="treat-secret">ضحكتك لوحدها قادرة تصلح يوم كامل وتخليه أخف وأجمل 😊</div>
         </div>
@@ -314,34 +373,70 @@
   </div>
 
   <script>
-    // تاريخ ميلاد ساسو: 23 ديسمبر 2009
-    const birthDate = new Date(2009, 11, 23); // الشهر 11 يمثل ديسمبر في JavaScript
+    const BIRTH_YEAR = 2009;
+    const BIRTH_MONTH = 11; // ديسمبر (0-indexed)
+    const BIRTH_DAY = 23;
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
     function updateBirthdayCounters() {
       const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const thisYearBirthdayUtc = Date.UTC(now.getFullYear(), BIRTH_MONTH, BIRTH_DAY);
 
-      // حساب العمر بالسنوات
-      let age = today.getFullYear() - birthDate.getFullYear();
-      const thisYearBirthday = new Date(today.getFullYear(), 11, 23);
-      if (today < thisYearBirthday) {
+      let age = now.getFullYear() - BIRTH_YEAR;
+      if (todayUtc < thisYearBirthdayUtc) {
         age--;
       }
 
-      // حساب الأيام المتبقية على عيد الميلاد القادم (23 ديسمبر)
-      let nextBirthday = new Date(today.getFullYear(), 11, 23);
-      if (today > nextBirthday) {
-        nextBirthday = new Date(today.getFullYear() + 1, 11, 23);
+      let nextBirthdayUtc = thisYearBirthdayUtc;
+      if (todayUtc > thisYearBirthdayUtc) {
+        nextBirthdayUtc = Date.UTC(now.getFullYear() + 1, BIRTH_MONTH, BIRTH_DAY);
       }
 
-      const diffMs = nextBirthday - today;
-      const daysLeft = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      const daysLeft = Math.round((nextBirthdayUtc - todayUtc) / MS_PER_DAY);
 
       document.getElementById('age-years').textContent = age;
       document.getElementById('days-left').textContent = daysLeft === 0 ? 'النهاردة! 🎉' : daysLeft;
     }
 
+    function createFloatingHearts() {
+      const container = document.getElementById('hearts-bg');
+      const symbols = ['❤️', '💖', '💕', '💗', '🌸'];
+      const totalHearts = 18;
+
+      for (let i = 0; i < totalHearts; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart-float';
+        heart.textContent = symbols[i % symbols.length];
+
+        const left = Math.random() * 96 + 2; // 2% إلى 98%
+        const size = Math.random() * 16 + 14; // 14px إلى 30px
+        const duration = Math.random() * 10 + 12; // 12s إلى 22s
+        const delay = Math.random() * 14; // تأخير عشوائي عشان تطلع باستمرار
+
+        heart.style.left = `${left}%`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `-${delay}s`;
+
+        container.appendChild(heart);
+      }
+    }
+
+    document.querySelectorAll('.treat-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('open');
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          card.classList.toggle('open');
+        }
+      });
+    });
+
     updateBirthdayCounters();
+    createFloatingHearts();
   </script>
 </body>
 </html>
